@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ars Medica</title>
+  <meta name="description" content="Ars Medica — the art of medicine. Study vault, clinical journal, lecture hall, and AI workflows for medical training." />
+  <style>
+    :root{
+      --bg:#07090c;
+      --bg2:#0b0f16;
+      --panel: rgba(255,255,255,.05);
+      --panel2: rgba(255,255,255,.08);
+      --text:#f3f0e6;
+      --muted: rgba(243,240,230,.75);
+      --accent:#d4af37;
+      --border: rgba(255,255,255,.12);
+      --shadow: 0 18px 50px rgba(0,0,0,.55);
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background:
+        radial-gradient(1200px 700px at 15% 10%, rgba(212,175,55,.15), transparent 55%),
+        radial-gradient(800px 600px at 90% 20%, rgba(116, 63, 255, .15), transparent 60%),
+        linear-gradient(180deg,var(--bg),var(--bg2));
+      color: var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      letter-spacing: .2px;
+    }
+
+    a{color:inherit}
+
+    .wrap{max-width: 1120px; padding: 0 22px; margin: 0 auto;}
+
+    header{
+      position: sticky;
+      top:0;
+      z-index: 20;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(180deg, rgba(7,9,12,.78), rgba(7,9,12,.35));
+      border-bottom: 1px solid rgba(255,255,255,.05);
+    }
+
+    nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding: 14px 0;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap: 12px;
+      font-weight: 700;
+      letter-spacing: .6px;
+    }
+
+    .brand .mark{
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background:
+        linear-gradient(135deg, rgba(212,175,55,.95), rgba(116,63,255,.65));
+      box-shadow: 0 12px 30px rgba(0,0,0,.35);
+      position: relative;
+      overflow:hidden;
+    }
+
+    .brand .mark:after{
+      content:"";
+      position:absolute;
+      inset:-30%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.55), transparent 55%);
+      transform: rotate(25deg);
+      opacity: .6;
+    }
+
+    .brand .name{font-size: 14px; text-transform: uppercase; color: rgba(243,240,230,.92);}
+
+    .brand .sub{font-size: 12px; color: var(--muted); margin-top: 2px; line-height: 1.1;}
+
+    .navlinks{display:flex; gap: 18px; align-items:center;}
+    .navlinks a{font-size: 13px; color: var(--muted); text-decoration:none; transition: color .15s ease, transform .15s ease;}
+    .navlinks a:hover{color: var(--text); transform: translateY(-1px)}
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.04));
+      color: var(--text);
+      text-decoration:none;
+      transition: transform .15s ease, border-color .15s ease, background .15s ease;
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+
+    .btn:hover{transform: translateY(-1px); border-color: rgba(255,255,255,.18); background: linear-gradient(180deg, rgba(255,255,255,.11), rgba(255,255,255,.05));}
+
+    .btn.primary{
+      border: 1px solid rgba(212,175,55,.35);
+      background: linear-gradient(135deg, rgba(212,175,55,.22), rgba(116,63,255,.12));
+    }
+
+    .hero{
+      padding: 84px 0 42px;
+    }
+
+    .hero-inner{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 34px;
+      align-items:center;
+    }
+
+    h1{
+      margin: 0;
+      font-size: clamp(36px, 5vw, 58px);
+      line-height: 1.02;
+      letter-spacing: -1px;
+    }
+
+    .kicker{
+      margin-top: 12px;
+      color: var(--muted);
+      max-width: 56ch;
+      line-height: 1.65;
+      font-size: 15px;
+    }
+
+    .hero-actions{
+      margin-top: 22px;
+      display:flex;
+      gap: 12px;
+      flex-wrap:wrap;
+    }
+
+    .card{
+      border-radius: 20px;
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position: relative;
+    }
+
+    .card .card-inner{padding: 18px 18px 16px;}
+
+    .card .eyebrow{
+      font-size: 11px;
+      letter-spacing: .8px;
+      text-transform: uppercase;
+      color: rgba(243,240,230,.60);
+      margin: 0;
+    }
+
+    .card h2{
+      margin: 6px 0 8px;
+      font-size: 18px;
+      letter-spacing: .3px;
+    }
+
+    .card p{margin:0; color: var(--muted); line-height: 1.7; font-size: 14px;}
+
+    .taglist{margin-top: 12px; display:flex; flex-wrap:wrap; gap: 8px;}
+    .pill{
+      border-radius: 999px;
+      padding: 7px 10px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      color: rgba(243,240,230,.78);
+      font-size: 12px;
+    }
+
+    .section{padding: 34px 0 18px;}
+    .section header h3{margin:0; font-size: 22px; letter-spacing: .2px;}
+    .section header p{margin: 8px 0 0; color: var(--muted); line-height: 1.7; font-size: 14px; max-width: 72ch;}
+
+    .grid{display:grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 16px;}
+
+    .mini-card{padding: 16px; border-radius: 18px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.10)}
+    .mini-card b{display:block; font-size: 13px; letter-spacing: .2px; margin-bottom: 6px;}
+    .mini-card span{display:block; color: var(--muted); font-size: 13px; line-height: 1.6}
+
+    .divider{height:1px; background: rgba(255,255,255,.08); margin: 18px 0 0;}
+
+    footer{padding: 28px 0 42px;}
+    footer .meta{display:flex; align-items:flex-start; justify-content:space-between; gap: 16px; color: rgba(243,240,230,.55); font-size: 13px;}
+
+    .note{
+      border-radius: 18px;
+      border: 1px dashed rgba(212,175,55,.55);
+      background: rgba(212,175,55,.06);
+      padding: 14px 16px;
+      color: rgba(243,240,230,.78);
+      font-size: 13px;
+      line-height: 1.7;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 900px){
+      .hero-inner{grid-template-columns: 1fr;}
+      .grid{grid-template-columns: 1fr;}
+      .navlinks{display:none;}
+      .brand .sub{display:none;}
+    }
+
+    html{scroll-behavior:smooth;}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <nav>
+        <a class="brand" href="#top">
+          <span class="mark" aria-hidden="true"></span>
+          <span>
+            <div class="name">Ars Medica</div>
+            <div class="sub">the art of medicine</div>
+          </span>
+        </a>
+        <div class="navlinks" aria-label="Primary">
+          <a href="#library">Library</a>
+          <a href="#journal">Clinical Journal</a>
+          <a href="#lectures">Lecture Hall</a>
+          <a href="#ai">Ars AI</a>
+        </div>
+        <a class="btn primary" href="#library" aria-label="Enter the library">Enter</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="Ars Medica hero">
+      <div class="wrap">
+        <div class="hero-inner">
+          <div>
+            <h1>Medicine as craft.</h1>
+            <p class="kicker">
+              <b>Ars Medica</b> is a medicine experience site — a disciplined way to share study guides, lessons from training, and reflections on becoming a physician.
+              A library for high-yield systems, and a journal for the work beneath the highlights.
+            </p>
+            <div class="hero-actions">
+              <a class="btn primary" href="#library">Go to The Library</a>
+              <a class="btn" href="#journal">Read The Journal</a>
+            </div>
+
+            <div class="note">
+              This is the first live version. The next steps are: add PDF study guides, archive journal entries by theme, and embed lectures (YouTube/Vimeo).
+            </div>
+          </div>
+
+          <div class="card" aria-label="Site overview">
+            <div class="card-inner">
+              <p class="eyebrow">Ars Medica</p>
+              <h2>Library • Journal • Lecture Hall</h2>
+              <p>
+                Built for the long training arc — content should feel as future-proof as possible.
+                The goal is depth, not dopamine.
+              </p>
+              <div class="taglist" aria-label="Tags">
+                <span class="pill">Study vault</span>
+                <span class="pill">Clinical reflections</span>
+                <span class="pill">High-yield systems</span>
+                <span class="pill">AI workflows</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="library" aria-label="The Library section">
+      <div class="wrap">
+        <header>
+          <h3>The Library</h3>
+          <p>
+            A curated vault of study guides and protocols — organized for stepwise retrieval: reinforce what matters, ignore what doesn’t.
+          </p>
+        </header>
+
+        <div class="grid" aria-label="Library buckets">
+          <div class="mini-card">
+            <b>Systems Review</b>
+            <span>Cardio • Pulm • GI • Renal • Endocrine • Neuro — the core loop.</span>
+          </div>
+          <div class="mini-card">
+            <b>NBME Strategy</b>
+            <span>Pattern recognition, question framing, and what “high-yield” actually means in practice.</span>
+          </div>
+          <div class="mini-card">
+            <b>Pharmacology</b>
+            <span>Antibiotics, autonomics, and adverse effects — tables made fast and trustworthy.</span>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+      </div>
+    </section>
+
+    <section class="section" id="journal" aria-label="Clinical journal section">
+      <div class="wrap">
+        <header>
+          <h3>The Clinical Journal</h3>
+          <p>
+            Anonymous reflection on training, responsibility, and learning to carry uncertainty with composure.
+          </p>
+        </header>
+
+        <div class="grid" aria-label="Journal categories">
+          <div class="mini-card">
+            <b>Practice</b>
+            <span>On discipline, consistency, and the real psychology of high performance.</span>
+          </div>
+          <div class="mini-card">
+            <b>Humanity</b>
+            <span>Communication, empathy, boundaries, and the fear beneath professionalism.</span>
+          </div>
+          <div class="mini-card">
+            <b>Clinical Lessons</b>
+            <span>Case heuristics, safer habits, and what training quietly teaches you.</span>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+      </div>
+    </section>
+
+    <section class="section" id="lectures" aria-label="Lecture Hall section">
+      <div class="wrap">
+        <header>
+          <h3>The Lecture Hall</h3>
+          <p>
+            Lectures belong in a clean, searchable archive. Build it once — reuse it forever.
+          </p>
+        </header>
+
+        <div class="grid" aria-label="Lecture modules">
+          <div class="mini-card">
+            <b>Foundations</b>
+            <span>Anatomy, physiology, and the scaffolding for advanced recall.</span>
+          </div>
+          <div class="mini-card">
+            <b>Boards</b>
+            <span>Exam frameworks, reasoning structures, and targeted reinforcement.</span>
+          </div>
+          <div class="mini-card">
+            <b>Medicine Experience</b>
+            <span>Talk about becoming a doctor — beyond metrics, without theatrics.</span>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+      </div>
+    </section>
+
+    <section class="section" id="ai" aria-label="Ars AI section">
+      <div class="wrap">
+        <header>
+          <h3>Ars AI</h3>
+          <p>
+            AI should be used like an instrument: deliberately, with constraints. This section will cover workflows for note compression, question generation, and error-spotting.
+          </p>
+        </header>
+
+        <div class="grid" aria-label="AI workflows">
+          <div class="mini-card">
+            <b>Compression</b>
+            <span>Turn dense lecture notes into 20-line master outlines.</span>
+          </div>
+          <div class="mini-card">
+            <b>Testing</b>
+            <span>Generate questions with explanations — then refine them using misses.</span>
+          </div>
+          <div class="mini-card">
+            <b>Feedback</b>
+            <span>Spot gaps, surface edge cases, and keep everything high-utility.</span>
+          </div>
+        </div>
+
+        <div class="note">
+          To keep anonymity, avoid posting names/locations and keep stories de-identified. If you want, I can add an "ethics + boundaries" footer statement.
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="meta">
+        <div>
+          <div style="font-weight:650">Ars Medica</div>
+          <div>© <span id="year"></span> — the art of medicine</div>
+        </div>
+        <div>
+          Built as an enduring training journal. Next: add PDFs and make the library searchable.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
